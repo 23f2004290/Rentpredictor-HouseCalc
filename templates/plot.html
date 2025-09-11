@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🏠 Predictions Plot</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📊 Prediction Visualization</h1>
+    <p style="text-align:center; font-size:16px; color:#555;">Interactive plot of Rent / House Price / EMI</p>
+    
+    <div id="plot" style="width:100%;height:400px;margin-top:30px;"></div>
+    
+    <form action="/">
+        <button type="submit" style="margin-top:20px;">Go Back</button>
+    </form>
+</div>
+
+<script>
+    var rent_data = {{ rent_data|tojson }};
+    var house_price_data = {{ house_price_data|tojson }};
+    var emi_data = {{ emi_data|tojson }};
+    
+    var trace1 = {
+        x: rent_data.map(d => d.area),
+        y: rent_data.map(d => d.rent),
+        mode: 'markers+lines',
+        name: 'Rent',
+        marker: {color: 'blue'}
+    };
+    
+    var trace2 = {
+        x: house_price_data.map(d => d.area),
+        y: house_price_data.map(d => d.price),
+        mode: 'markers+lines',
+        name: 'House Price',
+        marker: {color: 'green'}
+    };
+    
+    var trace3 = {
+        x: emi_data.map(d => d.tenure),
+        y: emi_data.map(d => d.emi),
+        mode: 'markers+lines',
+        name: 'EMI',
+        marker: {color: 'orange'}
+    };
+    
+    var data = [trace1, trace2, trace3];
+    
+    var layout = {
+        title: 'House Rent, Price & EMI Trends',
+        xaxis: {title: 'Area / Tenure'},
+        yaxis: {title: 'Amount (₹)'},
+        legend: {x:0, y:1}
+    };
+    
+    Plotly.newPlot('plot', data, layout);
+</script>
+</body>
+</html>
