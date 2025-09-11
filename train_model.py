@@ -9,7 +9,7 @@ import pickle
 # -----------------------------
 # 1. Load Dataset
 # -----------------------------
-df = pd.read_csv("C:\\Users\\manya\\OneDrive\\Desktop\\gitlabws\\pythonws\\rentpredictor\\lucknow_housing_5000.csv")
+df = pd.read_csv('pythonws/houseprice/rentpredictor/lucknow_housing_5000.csv')
 print("✅ Dataset loaded. Total rows:", len(df))
 
 # -----------------------------

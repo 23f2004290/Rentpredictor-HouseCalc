@@ -3,16 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>House Predictor</title>
+<title>HouseCalc - Rent & Buy Predictor</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="container">
-<h1>🏠 House Rent & Buy Predictor</h1>
-<div class="button-group">
-<a href="{{ url_for('rent') }}" class="btn">Predict Rent</a>
-<a href="{{ url_for('buy') }}" class="btn">Predict Buy Price</a>
-</div>
+<div class="home-container">
+
+    <header class="title-section">
+        <h1>HouseCalc</h1>
+        <p class="description">
+            Predict the rent or buying price of your dream home with ease. Enter your house details and get accurate estimates instantly!
+        </p>
+    </header>
+
+    <div class="feature-cards">
+        <div class="card">
+            <h2>🏠 Predict Rent</h2>
+            <p>Enter house details like area, rooms, location, and furnishing to get the monthly rent estimate.</p>
+            <a href="{{ url_for('rent') }}" class="btn">Predict Rent</a>
+        </div>
+        <div class="card">
+            <h2>💰 Predict Buy Price</h2>
+            <p>Estimate the buying price of a house and calculate EMI based on your preferred time frame.</p>
+            <a href="{{ url_for('buy') }}" class="btn">Predict Buy Price</a>
+        </div>
+    </div>
+
+    <footer class="info-footer">
+        <p>Use HouseCalc to make smarter decisions for your house investments!</p>
+    </footer>
+
 </div>
 </body>
 </html>
