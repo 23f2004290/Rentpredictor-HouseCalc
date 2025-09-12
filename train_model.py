@@ -12,7 +12,7 @@ import pickle
 df = pd.read_csv("lucknow_housing_5000.csv")
 print("✅ Dataset loaded. Total rows:", len(df))
 
-# -----------------------------
+# -----------------------------   
 # 2. Features and Targets
 # -----------------------------
 X = df[['area', 'rooms', 'location', 'furnishing', 'age', 'year']]
